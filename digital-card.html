@@ -1,0 +1,805 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bimetal Bearings | Digital Card</title>
+    <link rel="icon" href="img/logo.png" />
+    <style>
+      :root {
+        --bg-1: #071321;
+        --bg-2: #0d2238;
+        --bg-3: #11365d;
+        --panel: rgba(8, 20, 36, 0.74);
+        --panel-strong: rgba(255, 255, 255, 0.08);
+        --line: rgba(255, 255, 255, 0.12);
+        --text: #f5f9ff;
+        --muted: #b7c7da;
+        --brand: #4da3ff;
+        --brand-deep: #1677ff;
+        --brand-soft: rgba(77, 163, 255, 0.14);
+        --shadow: 0 28px 90px rgba(0, 0, 0, 0.34);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "Segoe UI", Arial, sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(circle at 15% 20%, rgba(22, 119, 255, 0.22), transparent 28%),
+          radial-gradient(circle at 85% 15%, rgba(77, 163, 255, 0.18), transparent 24%),
+          radial-gradient(circle at 80% 80%, rgba(0, 201, 255, 0.12), transparent 22%),
+          linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 48%, var(--bg-3) 100%);
+        overflow-x: hidden;
+      }
+
+      body::before,
+      body::after {
+        content: "";
+        position: fixed;
+        inset: auto;
+        border-radius: 50%;
+        filter: blur(18px);
+        opacity: 0.85;
+        pointer-events: none;
+        z-index: 0;
+        animation: floatOrb 12s ease-in-out infinite;
+      }
+
+      body::before {
+        top: 8%;
+        left: -90px;
+        width: 220px;
+        height: 220px;
+        background: rgba(22, 119, 255, 0.18);
+      }
+
+      body::after {
+        right: -70px;
+        bottom: 12%;
+        width: 180px;
+        height: 180px;
+        background: rgba(0, 201, 255, 0.14);
+        animation-delay: -4s;
+      }
+
+      .page {
+        position: relative;
+        z-index: 1;
+        width: min(1180px, calc(100% - 28px));
+        margin: 22px auto;
+      }
+
+      .card {
+        position: relative;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 34px;
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.03)),
+          var(--panel);
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(18px);
+        animation: cardEnter 0.95s cubic-bezier(0.2, 0.9, 0.2, 1) both;
+      }
+
+      .card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(120deg, transparent 15%, rgba(255, 255, 255, 0.08) 50%, transparent 85%);
+        transform: translateX(-130%);
+        animation: sweep 7s linear infinite;
+        pointer-events: none;
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 24px;
+        padding: 34px;
+      }
+
+      .brand-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        margin-bottom: 28px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .brand-logo {
+        width: 86px;
+        height: 86px;
+        padding: 10px;
+        object-fit: contain;
+        border-radius: 24px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid var(--line);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      }
+
+      .tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 14px;
+        border-radius: 999px;
+        background: var(--brand-soft);
+        border: 1px solid rgba(77, 163, 255, 0.24);
+        color: #cfe5ff;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 14px 0 8px;
+        font-size: clamp(34px, 5vw, 62px);
+        line-height: 0.98;
+        letter-spacing: -0.04em;
+      }
+
+      .subtext {
+        max-width: 620px;
+        margin: 0;
+        color: var(--muted);
+        font-size: 16px;
+        line-height: 1.8;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: flex-end;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 46px;
+        padding: 11px 18px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.07);
+        color: var(--text);
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 700;
+        transition:
+          transform 0.25s ease,
+          background 0.25s ease,
+          border-color 0.25s ease,
+          box-shadow 0.25s ease;
+      }
+
+      .btn:hover {
+        transform: translateY(-2px);
+        background: rgba(255, 255, 255, 0.12);
+        box-shadow: 0 14px 24px rgba(0, 0, 0, 0.18);
+      }
+
+      .btn.primary {
+        background: linear-gradient(135deg, var(--brand), var(--brand-deep));
+        border-color: rgba(255, 255, 255, 0.16);
+      }
+
+      .left-panel {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .story-card,
+      .stats-card,
+      .services,
+      .contact-block,
+      .gallery-strip {
+        border: 1px solid var(--line);
+        background: var(--panel-strong);
+        border-radius: 26px;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      }
+
+      .story-card {
+        padding: 24px;
+        margin-bottom: 18px;
+        animation: fadeUp 0.9s 0.12s both;
+      }
+
+      .story-card p {
+        margin: 0;
+        color: #d6e5f7;
+        font-size: 16px;
+        line-height: 1.85;
+      }
+
+      .stats-card {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        padding: 12px;
+        margin-bottom: 18px;
+        animation: fadeUp 0.9s 0.22s both;
+      }
+
+      .stat {
+        padding: 16px;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.05);
+        transition: transform 0.25s ease, border-color 0.25s ease;
+      }
+
+      .stat:hover {
+        transform: translateY(-3px);
+        border-color: rgba(77, 163, 255, 0.35);
+      }
+
+      .stat strong {
+        display: block;
+        margin-bottom: 8px;
+        color: #8dc0ff;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+
+      .stat span {
+        display: block;
+        font-size: 18px;
+        font-weight: 700;
+        line-height: 1.4;
+      }
+
+      .visual-panel {
+        position: relative;
+        min-height: 100%;
+        padding: 20px;
+        border: 1px solid var(--line);
+        border-radius: 30px;
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.03)),
+          rgba(255, 255, 255, 0.03);
+        animation: fadeUp 0.9s 0.32s both;
+      }
+
+      .main-visual {
+        position: relative;
+        overflow: hidden;
+        min-height: 520px;
+        border-radius: 26px;
+        background: #06101d;
+      }
+
+      .main-visual img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transform: scale(1.04);
+        animation: heroDrift 14s ease-in-out infinite;
+      }
+
+      .main-visual::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(180deg, rgba(3, 10, 19, 0.1), rgba(3, 10, 19, 0.72)),
+          linear-gradient(135deg, rgba(22, 119, 255, 0.12), transparent 55%);
+      }
+
+      .visual-copy {
+        position: absolute;
+        left: 30px;
+        right: 30px;
+        bottom: 28px;
+        z-index: 1;
+      }
+
+      .visual-copy h2 {
+        margin: 0 0 8px;
+        font-size: clamp(24px, 3vw, 36px);
+        line-height: 1.08;
+      }
+
+      .visual-copy p {
+        margin: 0;
+        color: #d8e7f7;
+        font-size: 14px;
+        line-height: 1.7;
+      }
+
+      .floating {
+        position: absolute;
+        z-index: 2;
+        width: 170px;
+        padding: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 22px;
+        background: rgba(7, 17, 30, 0.82);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        animation: floatCard 7s ease-in-out infinite;
+      }
+
+      .floating img {
+        width: 100%;
+        height: 118px;
+        object-fit: cover;
+        border-radius: 14px;
+        display: block;
+      }
+
+      .floating span {
+        display: block;
+        margin-top: 10px;
+        color: #e7f1fc;
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .floating.one {
+        top: 38px;
+        right: -16px;
+      }
+
+      .floating.two {
+        bottom: 34px;
+        left: -18px;
+        animation-delay: -3s;
+      }
+
+      .lower {
+        display: grid;
+        grid-template-columns: 1fr 0.95fr;
+        gap: 18px;
+        padding: 0 34px 34px;
+      }
+
+      .services,
+      .contact-block {
+        padding: 24px;
+        animation: fadeUp 0.9s 0.42s both;
+      }
+
+      .section-title {
+        margin: 0 0 16px;
+        font-size: 21px;
+        letter-spacing: -0.02em;
+      }
+
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .chip {
+        padding: 10px 12px;
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.07);
+        border: 1px solid var(--line);
+        color: #d9e9fb;
+        font-size: 13px;
+        font-weight: 700;
+        transition: transform 0.25s ease, border-color 0.25s ease;
+      }
+
+      .chip:hover {
+        transform: translateY(-2px);
+        border-color: rgba(77, 163, 255, 0.34);
+      }
+
+      .contact-grid {
+        display: grid;
+        gap: 12px;
+      }
+
+      .contact-item {
+        padding: 14px 16px;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.05);
+      }
+
+      .contact-item strong {
+        display: block;
+        margin-bottom: 4px;
+        color: #8dc0ff;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+
+      .contact-item a,
+      .contact-item span {
+        color: #dce9f8;
+        text-decoration: none;
+        line-height: 1.7;
+        font-size: 14px;
+      }
+
+      .gallery-strip {
+        grid-column: 1 / -1;
+        padding: 18px;
+        animation: fadeUp 0.9s 0.52s both;
+      }
+
+      .gallery-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+
+      .gallery-head p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .gallery-card {
+        position: relative;
+        overflow: hidden;
+        min-height: 190px;
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        background: rgba(255, 255, 255, 0.05);
+      }
+
+      .gallery-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.45s ease, filter 0.45s ease;
+      }
+
+      .gallery-card:hover img {
+        transform: scale(1.08);
+        filter: saturate(1.08);
+      }
+
+      .gallery-card span {
+        position: absolute;
+        left: 14px;
+        bottom: 14px;
+        padding: 8px 12px;
+        border-radius: 999px;
+        background: rgba(4, 11, 21, 0.7);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 0 34px 28px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .footer-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      @keyframes cardEnter {
+        from {
+          opacity: 0;
+          transform: translateY(36px) scale(0.98);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(22px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes floatOrb {
+        0%,
+        100% {
+          transform: translateY(0) translateX(0);
+        }
+        50% {
+          transform: translateY(-18px) translateX(10px);
+        }
+      }
+
+      @keyframes floatCard {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-12px);
+        }
+      }
+
+      @keyframes heroDrift {
+        0%,
+        100% {
+          transform: scale(1.04) translateY(0);
+        }
+        50% {
+          transform: scale(1.08) translateY(-8px);
+        }
+      }
+
+      @keyframes sweep {
+        0% {
+          transform: translateX(-130%);
+        }
+        100% {
+          transform: translateX(130%);
+        }
+      }
+
+      @media (max-width: 980px) {
+        .hero,
+        .lower {
+          grid-template-columns: 1fr;
+        }
+
+        .visual-panel {
+          min-height: 620px;
+        }
+
+        .floating.one {
+          right: 10px;
+        }
+
+        .floating.two {
+          left: 10px;
+        }
+      }
+
+      @media (max-width: 720px) {
+        .page {
+          width: min(100% - 16px, 1180px);
+          margin: 8px auto;
+        }
+
+        .hero,
+        .lower,
+        .footer {
+          padding-left: 18px;
+          padding-right: 18px;
+        }
+
+        .card {
+          border-radius: 24px;
+        }
+
+        .brand-bar,
+        .footer,
+        .gallery-head {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .brand {
+          align-items: flex-start;
+        }
+
+        .actions {
+          justify-content: flex-start;
+        }
+
+        .footer-actions {
+          width: 100%;
+        }
+
+        .stats-card,
+        .gallery-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .main-visual {
+          min-height: 360px;
+        }
+
+        .visual-panel {
+          min-height: auto;
+        }
+
+        .floating {
+          position: static;
+          width: 100%;
+          margin-top: 12px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <article class="card">
+        <section class="hero">
+          <div class="left-panel">
+            <div class="brand-bar">
+              <div class="brand">
+                <img class="brand-logo" src="img/logo.png" alt="Bimetal Bearings logo" />
+                <div>
+                  <span class="tag">ISO 9001:2015 Certified</span>
+                  <h1>Bimetal Bearings</h1>
+                  <p class="subtext">
+                    Precision machining partner for OEM and industrial components with
+                    modern process control, drawing-based execution, and dependable delivery.
+                  </p>
+                </div>
+              </div>
+
+              <div class="actions">
+                <a class="btn primary" href="https://wa.me/919008835175?text=Hi%20Bimetal%20Bearings!%20I%20am%20interested%20in%20your%20manufacturing%20solutions.%20Please%20share%20more%20details." target="_blank" rel="noopener">WhatsApp</a>
+                <a class="btn" href="tel:+919008835175">Call</a>
+                <a class="btn" href="mailto:bimetalbearings@gmail.com">Email</a>
+              </div>
+            </div>
+
+            <div class="story-card">
+              <p>
+                From drawing review to final dispatch, Bimetal Bearings supports boring,
+                milling, drilling, turning, wire-cutting, TIG welding, and precision CNC
+                and VMC machining with repeatable quality, practical planning, and fast RFQ response.
+              </p>
+            </div>
+
+            <div class="stats-card">
+              <div class="stat">
+                <strong>Machine Footprint</strong>
+                <span>11 Units</span>
+              </div>
+              <div class="stat">
+                <strong>Core Operations</strong>
+                <span>Boring, Milling, Turning, Welding</span>
+              </div>
+              <div class="stat">
+                <strong>Execution Model</strong>
+                <span>OEM Drawing-Based Manufacturing</span>
+              </div>
+              <div class="stat">
+                <strong>Response Window</strong>
+                <span>Within One Business Day</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="visual-panel">
+            <div class="main-visual">
+              <img src="img/hero/Speed-CNC-machining-hero-2048x1367-1.jpg" alt="Bimetal machining setup" />
+              <div class="visual-copy">
+                <h2>Modern machining with delivery-focused execution.</h2>
+                <p>
+                  Custom components, production-ready support, and quality-driven process control.
+                </p>
+              </div>
+            </div>
+
+            <div class="floating one">
+              <img src="img/prd/WhatsApp Image 2026-04-06 at 11.36.28 AM.jpeg" alt="Machined part sample" />
+              <span>Precision OEM Part</span>
+            </div>
+
+            <div class="floating two">
+              <img src="img/prd/WhatsApp Image 2026-04-06 at 11.36.30 AM (2).jpeg" alt="Finished machined component" />
+              <span>Controlled Finish</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="lower">
+          <section class="services">
+            <h2 class="section-title">Services & Capability</h2>
+            <div class="chips">
+              <span class="chip">CNC Machining</span>
+              <span class="chip">VMC Machining</span>
+              <span class="chip">Boring</span>
+              <span class="chip">Milling</span>
+              <span class="chip">Drilling</span>
+              <span class="chip">Turning</span>
+              <span class="chip">Wire Cutting</span>
+              <span class="chip">TIG Welding</span>
+              <span class="chip">Custom OEM Components</span>
+              <span class="chip">Toolroom Support</span>
+              <span class="chip">Stage-Wise Inspection</span>
+              <span class="chip">Delivery Planning</span>
+            </div>
+          </section>
+
+          <section class="contact-block">
+            <h2 class="section-title">Contact</h2>
+            <div class="contact-grid">
+              <div class="contact-item">
+                <strong>Phone</strong>
+                <a href="tel:+919008835175">+91 9008835175</a><br />
+                <a href="tel:08028365175">080 - 28365175</a>
+              </div>
+              <div class="contact-item">
+                <strong>Email</strong>
+                <a href="mailto:bimetalbearings@gmail.com">bimetalbearings@gmail.com</a>
+              </div>
+              <div class="contact-item">
+                <strong>Website</strong>
+                <a href="https://www.bimetalbearings.in" target="_blank" rel="noopener">www.bimetalbearings.in</a>
+              </div>
+              <div class="contact-item">
+                <strong>Address</strong>
+                <span>Sy. No. 52/3A, Site No. 384, 1st Cross, Thigalarapalya Main Road, Karihobanahalli, Near Peenya 2nd Stage, Bangalore - 560 058</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="gallery-strip">
+            <div class="gallery-head">
+              <h2 class="section-title">Work Preview</h2>
+              <p>Actual local images from the Bimetal site gallery.</p>
+            </div>
+
+            <div class="gallery-grid">
+              <figure class="gallery-card">
+                <img src="img/prd/WhatsApp Image 2026-04-06 at 11.36.29 AM.jpeg" alt="Precision machined component" />
+                <span>Precision Machined</span>
+              </figure>
+              <figure class="gallery-card">
+                <img src="img/prd/WhatsApp Image 2026-04-06 at 11.36.31 AM (1).jpeg" alt="OEM component sample" />
+                <span>OEM Component</span>
+              </figure>
+              <figure class="gallery-card">
+                <img src="img/prd/WhatsApp Image 2026-04-06 at 11.36.37 AM.jpeg" alt="Production part detail" />
+                <span>Production Ready</span>
+              </figure>
+            </div>
+          </section>
+        </section>
+
+        <footer class="footer">
+          <span>Working hours: Monday to Saturday, 9:00 AM to 6:00 PM</span>
+          <div class="footer-actions">
+          
+            <a class="btn primary" href="https://wa.me/919008835175?text=Hi%20Bimetal%20Bearings!%20I%20am%20interested%20in%20your%20manufacturing%20solutions.%20Please%20share%20more%20details." target="_blank" rel="noopener">Click to Chat</a>
+          </div>
+        </footer>
+      </article>
+    </main>
+  </body>
+</html>
